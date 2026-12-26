@@ -1,0 +1,1145 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Miracle Media — MCN Booking Platform</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      margin: 0;
+      padding: 0;
+      background: #141215;
+    }
+
+    /* Theme Variables */
+    :root,
+    [data-theme="tet"] {
+      --header-bg: linear-gradient(135deg, #991b1b 0%, #c81e1e 52%, #b45309 100%);
+      --app-bg: #fdf6e7;
+      --surface-bg: #ffffff;
+      --surface-soft: #fff8ea;
+      --accent: #c81e1e;
+      --accent-soft: #fef2f2;
+      --gold: #eab308;
+      --nav-bg: linear-gradient(180deg, #b91c1c 0%, #991b1b 100%);
+      --nav-text: #fde68a;
+      --nav-active: #ffffff;
+      --border-soft: #f3e2c7;
+      --promo-bg: linear-gradient(90deg, #fff5dc 0%, #ffe8b5 100%);
+      --promo-text: #9a3412;
+      --pill-active-bg: #c81e1e;
+      --pill-active-text: #ffffff;
+      --frame-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    [data-theme="default"] {
+      --header-bg: linear-gradient(135deg, #ea580c 0%, #f97316 55%, #fb923c 100%);
+      --app-bg: #f5f5f5;
+      --surface-bg: #ffffff;
+      --surface-soft: #fff7ed;
+      --accent: #ee4d2d;
+      --accent-soft: #fff1ed;
+      --gold: #f59e0b;
+      --nav-bg: #ffffff;
+      --nav-text: #64748b;
+      --nav-active: #ee4d2d;
+      --border-soft: #e5e7eb;
+      --promo-bg: #fff7ed;
+      --promo-text: #c2410c;
+      --pill-active-bg: #ee4d2d;
+      --pill-active-text: #ffffff;
+      --frame-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+
+    [data-theme="mega"] {
+      --header-bg: linear-gradient(135deg, #312e81 0%, #6d28d9 55%, #ea580c 100%);
+      --app-bg: #f3f0ff;
+      --surface-bg: #ffffff;
+      --surface-soft: #f5f3ff;
+      --accent: #6d28d9;
+      --accent-soft: #ede9fe;
+      --gold: #fb923c;
+      --nav-bg: linear-gradient(180deg, #1e1b4b 0%, #312e81 100%);
+      --nav-text: #c4b5fd;
+      --nav-active: #fb923c;
+      --border-soft: #ddd6fe;
+      --promo-bg: linear-gradient(90deg, #ede9fe 0%, #ffedd5 100%);
+      --promo-text: #4c1d95;
+      --pill-active-bg: #6d28d9;
+      --pill-active-text: #ffffff;
+      --frame-shadow: 0 24px 60px rgba(17, 12, 46, 0.65);
+    }
+
+    .app-shell {
+      background: var(--app-bg);
+      box-shadow: var(--frame-shadow);
+      transition: background 0.3s ease;
+    }
+
+    .app-header {
+      background: var(--header-bg);
+      transition: background 0.35s ease;
+    }
+
+    .bottom-nav {
+      background: var(--nav-bg);
+      transition: background 0.3s ease;
+    }
+
+    .promo-strip {
+      background: var(--promo-bg);
+      color: var(--promo-text);
+    }
+
+    /* Hide scrollbars cleanly */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Show festive SVG decorations only in Tet theme */
+    .tet-only {
+      display: none;
+    }
+    [data-theme="tet"] .tet-only {
+      display: block;
+    }
+    [data-theme="tet"] .tet-only-flex {
+      display: flex;
+    }
+    .tet-only-flex {
+      display: none;
+    }
+
+    /* Subtle float animation for lanterns */
+    @keyframes sway {
+      0%, 100% { transform: rotate(-4deg); }
+      50% { transform: rotate(4deg); }
+    }
+    .animate-sway {
+      transform-origin: top center;
+      animation: sway 3.4s ease-in-out infinite;
+    }
+
+    @keyframes pulse-live {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.78; transform: scale(1.04); }
+    }
+    .live-badge {
+      animation: pulse-live 1.5s ease-in-out infinite;
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-sheet {
+      animation: slideUp 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes toastIn {
+      from { transform: translate(-50%, -16px); opacity: 0; }
+      to { transform: translate(-50%, 0); opacity: 1; }
+    }
+    .toast-anim {
+      animation: toastIn 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-start sm:py-4">
+
+  <!-- Desktop Floating Theme Switcher -->
+  <div class="hidden sm:flex items-center gap-2 mb-3 px-3 py-1.5 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-white text-xs shadow-lg">
+    <span class="opacity-80 font-medium mr-1">Giao diện:</span>
+    <button onclick="setTheme('tet')" data-theme-btn="tet" class="theme-btn px-3 py-1 rounded-full font-semibold transition cursor-pointer bg-red-600 text-amber-200">
+      🧧 Tết
+    </button>
+    <button onclick="setTheme('default')" data-theme-btn="default" class="theme-btn px-3 py-1 rounded-full font-semibold transition cursor-pointer hover:bg-white/15 text-white/80">
+      🛍️ Mặc định
+    </button>
+    <button onclick="setTheme('mega')" data-theme-btn="mega" class="theme-btn px-3 py-1 rounded-full font-semibold transition cursor-pointer hover:bg-white/15 text-white/80">
+      ⚡ Mega Sale
+    </button>
+  </div>
+
+  <!-- Mobile App Container (max-width 430px centered) -->
+  <div id="app" data-theme="tet" class="app-shell relative w-full max-w-[430px] min-h-screen sm:min-h-[860px] sm:max-h-[900px] sm:rounded-[32px] overflow-hidden flex flex-col">
+
+    <!-- Toast Notification -->
+    <div id="toast" class="hidden fixed sm:absolute top-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-[380px] pointer-events-none">
+      <div class="toast-anim flex items-center gap-2.5 bg-slate-900/95 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 text-sm font-medium">
+        <span id="toast-icon" class="text-emerald-400">✔</span>
+        <span id="toast-msg" class="leading-snug">Đã thêm vào giỏ booking!</span>
+      </div>
+    </div>
+
+    <!-- Sticky Top Header -->
+    <header class="app-header sticky top-0 z-30 text-white pt-3 pb-3 px-3.5 shadow-md overflow-hidden">
+      <!-- Festive Lanterns & Blossoms (Tet Theme) -->
+      <svg class="tet-only animate-sway absolute -top-1 left-2 w-9 h-14 opacity-90 pointer-events-none" viewBox="0 0 40 60" fill="none">
+        <line x1="20" y1="0" x2="20" y2="12" stroke="#FDE047" stroke-width="1.5"/>
+        <ellipse cx="20" cy="26" rx="12" ry="14" fill="#DC2626" stroke="#FDE047" stroke-width="1.5"/>
+        <path d="M14 14 Q20 26 14 38 M26 14 Q20 26 26 38" stroke="#FDE047" stroke-width="1" opacity="0.8"/>
+        <rect x="14" y="11" width="12" height="3.5" rx="1" fill="#FDE047"/>
+        <rect x="15" y="38" width="10" height="3" rx="1" fill="#FDE047"/>
+        <line x1="18" y1="41" x2="17" y2="52" stroke="#FDE047" stroke-width="1.3"/>
+        <line x1="20" y1="41" x2="20" y2="55" stroke="#FDE047" stroke-width="1.3"/>
+        <line x1="22" y1="41" x2="23" y2="52" stroke="#FDE047" stroke-width="1.3"/>
+      </svg>
+
+      <!-- Apricot blossom branch right (Tet Theme) -->
+      <svg class="tet-only absolute top-0 right-0 w-28 h-20 opacity-85 pointer-events-none" viewBox="0 0 120 80" fill="none">
+        <path d="M120 8 Q90 22 65 18 Q48 16 32 28" stroke="#78350F" stroke-width="2" stroke-linecap="round"/>
+        <g transform="translate(95,12)">
+          <circle cx="0" cy="-5" r="4" fill="#FDE047"/><circle cx="5" cy="-1" r="4" fill="#FDE047"/>
+          <circle cx="3" cy="5" r="4" fill="#FDE047"/><circle cx="-3" cy="5" r="4" fill="#FDE047"/>
+          <circle cx="-5" cy="-1" r="4" fill="#FDE047"/><circle cx="0" cy="0" r="2" fill="#B45309"/>
+        </g>
+        <g transform="translate(68,18) scale(0.85)">
+          <circle cx="0" cy="-5" r="4" fill="#FBCFE8"/><circle cx="5" cy="-1" r="4" fill="#FBCFE8"/>
+          <circle cx="3" cy="5" r="4" fill="#FBCFE8"/><circle cx="-3" cy="5" r="4" fill="#FBCFE8"/>
+          <circle cx="-5" cy="-1" r="4" fill="#FBCFE8"/><circle cx="0" cy="0" r="2" fill="#BE185D"/>
+        </g>
+        <g transform="translate(46,24) scale(0.65)">
+          <circle cx="0" cy="-5" r="4" fill="#FDE047"/><circle cx="5" cy="-1" r="4" fill="#FDE047"/>
+          <circle cx="3" cy="5" r="4" fill="#FDE047"/><circle cx="-3" cy="5" r="4" fill="#FDE047"/>
+          <circle cx="-5" cy="-1" r="4" fill="#FDE047"/><circle cx="0" cy="0" r="2" fill="#B45309"/>
+        </g>
+      </svg>
+
+      <!-- Top Brand Row -->
+      <div class="relative z-10 flex items-center justify-between gap-2 mb-2.5">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <!-- Miracle Media Logo Badge -->
+          <div class="w-10 h-10 rounded-xl bg-white shadow-md flex items-center justify-center shrink-0 border border-amber-200/80">
+            <svg viewBox="0 0 64 64" class="w-8 h-8" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- Stylized 'm' -->
+              <path d="M12 46V27C12 21.5 16.5 18 21.5 18C25.5 18 28.5 20.2 30 23.5C32 19.8 36 18 40.5 18C47 18 51 22.8 51 29.5V46H43V30.5C43 26.8 40.8 24.8 37.8 24.8C34.8 24.8 32.8 27 32.8 30.8V46H25V30.5C25 26.8 23 24.8 20.2 24.8C17.2 24.8 19.5 27 19.5 30.8V46H12Z" fill="#111827"/>
+              <path d="M12 46C18.5 44.5 25.5 32 34 23C38.5 18.2 43.5 16.5 47 17C42.5 20 35.5 29.5 28.5 38.5C23.5 44.8 17.5 47 12 46Z" fill="#111827"/>
+              <!-- Green Leaf Accent -->
+              <path d="M40 16C40 9.5 46.5 5 53 4.5C52.5 11.5 48 17.5 40.5 17.5C40.2 17.5 40 16.8 40 16Z" fill="#6D8F3A"/>
+              <path d="M41 16.5C44.5 13 48.2 9.5 51.8 6" stroke="#ECFDF5" stroke-width="1.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="leading-tight min-w-0">
+            <h1 class="text-[16px] font-extrabold tracking-tight truncate flex items-center gap-1.5">
+              miracle media
+              <span class="tet-only text-[10px] font-bold bg-amber-300 text-red-900 px-1.5 py-0.5 rounded-full">TẾT</span>
+            </h1>
+            <p class="text-[10.5px] text-white/90 font-medium truncate">MCN BOOKING • Brand &amp; Sàn TMĐT</p>
+          </div>
+        </div>
+
+        <!-- Right Action Icons -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <!-- Notification Bell -->
+          <button onclick="showToast('Bạn có 99+ thông báo chiến dịch Tết mới!', '🔔')" class="relative p-1.5 rounded-full hover:bg-white/15 active:scale-95 transition cursor-pointer" aria-label="Thông báo">
+            <i data-lucide="bell" class="w-5 h-5"></i>
+            <span class="absolute -top-0.5 -right-0.5 bg-white text-red-600 text-[9px] font-extrabold px-1 py-px rounded-full shadow leading-none">99+</span>
+          </button>
+          <!-- Booking Cart -->
+          <button onclick="switchTab('booking')" class="relative p-1.5 rounded-full hover:bg-white/15 active:scale-95 transition cursor-pointer" aria-label="Giỏ booking">
+            <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+            <span id="cart-badge" class="absolute -top-0.5 -right-0.5 bg-amber-300 text-red-900 text-[9.5px] font-extrabold min-w-[16px] h-[16px] px-1 rounded-full shadow flex items-center justify-center leading-none">1</span>
+          </button>
+          <!-- Chat -->
+          <button onclick="showToast('Hỗ trợ MCN: Đã kết nối Account Manager!', '💬')" class="p-1.5 rounded-full hover:bg-white/15 active:scale-95 transition cursor-pointer" aria-label="Chat">
+            <i data-lucide="message-circle" class="w-5 h-5"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Search Bar + Mobile Theme Cycle -->
+      <div class="relative z-10 flex items-center gap-2">
+        <div class="flex-1 flex items-center bg-white rounded-full px-3 py-2 shadow-inner text-slate-800">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400 shrink-0 mr-2"></i>
+          <input
+            id="search-input"
+            type="text"
+            placeholder="Tìm kiếm KOL/KOC, chiến dịch Tết, ngành hàng..."
+            class="w-full text-[12.5px] bg-transparent outline-none placeholder:text-slate-400"
+            oninput="handleSearch(this.value)"
+          />
+          <button id="clear-search" onclick="clearSearch()" class="hidden text-slate-400 hover:text-slate-600 mr-1.5 cursor-pointer">
+            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+          </button>
+          <button onclick="showToast('Tính năng quét mã chiến dịch / sản phẩm bằng Camera!', '📷')" class="text-slate-500 hover:text-red-600 transition cursor-pointer pl-1 border-l border-slate-200">
+            <i data-lucide="scan-line" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <!-- Compact Theme Switcher for Mobile -->
+        <button onclick="cycleTheme()" title="Đổi giao diện" class="sm:hidden shrink-0 w-9 h-9 rounded-full bg-white/20 backdrop-blur border border-white/30 flex items-center justify-center text-sm active:scale-95 transition">
+          <span id="mobile-theme-icon">🧧</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Scrollable Main Content -->
+    <main id="main-content" class="flex-1 overflow-y-auto no-scrollbar pb-24">
+
+      <!-- TAB 1: TRANG CHỦ -->
+      <div id="tab-home" class="tab-view space-y-3 pb-4">
+
+        <!-- Festive Promo Banner -->
+        <button onclick="openBookingModal('Mega Live Tết 2025', 'livestream')" class="promo-strip w-full flex items-center justify-between px-3.5 py-2.5 text-left border-b border-amber-200/70 active:opacity-90 transition cursor-pointer">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="shrink-0 text-sm">🧧</span>
+            <p class="text-[11.5px] font-bold truncate">
+              CHIẾN DỊCH TẾT • Đặt KOC Mega Live • <span class="underline">Ưu đãi Tết tới 20%</span>
+            </p>
+          </div>
+          <i data-lucide="chevron-right" class="w-4 h-4 shrink-0 opacity-80"></i>
+        </button>
+
+        <!-- Category Icon Row -->
+        <section class="relative px-3.5 pt-2 pb-3 mx-2.5 rounded-2xl bg-[var(--surface-bg)] border border-[var(--border-soft)] shadow-sm overflow-hidden">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-[12.5px] font-extrabold uppercase tracking-wide text-slate-900">
+              NGÀNH HÀNG • SẮM TẾT
+            </h2>
+            <button id="reset-cat-btn" onclick="selectCategory('all')" class="hidden text-[11px] font-semibold text-[var(--accent)] hover:underline cursor-pointer">
+              Xem tất cả
+            </button>
+          </div>
+
+          <div id="category-row" class="grid grid-cols-5 gap-1.5 text-center">
+            <!-- Rendered by JS -->
+          </div>
+        </section>
+
+        <!-- Horizontal Scrollable KOL / KOC Carousel -->
+        <section class="px-3.5 pt-2.5 pb-3 mx-2.5 rounded-2xl bg-[var(--surface-bg)] border border-[var(--border-soft)] shadow-sm">
+          <div class="flex items-center justify-between mb-2.5">
+            <h2 class="text-[12.5px] font-extrabold uppercase tracking-wide text-slate-900">
+              KOL / KOC NỔI BẬT • TRƯỢT ĐỂ CHỌN
+            </h2>
+            <button onclick="switchTab('kols')" class="flex items-center text-[11px] font-bold text-[var(--accent)] shrink-0 cursor-pointer">
+              Xem tất cả <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+
+          <div id="kol-carousel" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1 -mx-0.5 px-0.5">
+            <!-- Rendered by JS -->
+          </div>
+          <div id="kol-empty" class="hidden py-5 text-center text-xs text-slate-500">
+            Không tìm thấy KOL phù hợp với bộ lọc hiện tại.
+          </div>
+        </section>
+
+        <!-- Booking Services 2-Column Cards -->
+        <section class="px-3.5 pt-2.5 pb-3 mx-2.5 rounded-2xl bg-[var(--surface-bg)] border border-[var(--border-soft)] shadow-sm">
+          <h2 class="text-[12.5px] font-extrabold uppercase tracking-wide text-slate-900 mb-2.5">
+            DỊCH VỤ BOOKING TẾT
+          </h2>
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- Booking Livestream -->
+            <div onclick="openBookingModal('Mega Live Tết', 'livestream')" class="group relative rounded-2xl p-3 text-white overflow-hidden cursor-pointer active:scale-[0.98] transition shadow-md" style="background: linear-gradient(135deg, #b91c1c 0%, #ea580c 100%);">
+              <!-- Subtle lantern accent -->
+              <svg class="absolute -right-2 -top-2 w-16 h-16 opacity-25 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <circle cx="38" cy="30" r="18" fill="#FDE047"/>
+                <circle cx="38" cy="30" r="12" stroke="#991B1B" stroke-width="2"/>
+              </svg>
+              <div class="relative z-10 flex flex-col h-full justify-between min-h-[118px]">
+                <div>
+                  <span class="inline-flex items-center gap-1 text-[9.5px] font-bold bg-black/25 px-1.5 py-0.5 rounded-full mb-1.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-300 live-badge"></span> HOT TẾT
+                  </span>
+                  <h3 class="text-[14px] font-black leading-tight tracking-tight">BOOKING<br/>LIVESTREAM</h3>
+                  <p class="text-[9.5px] text-white/85 mt-1 leading-snug">Mega Live Tết • Phiên Live Brand • Chốt Đơn</p>
+                </div>
+                <span class="mt-2.5 inline-flex items-center justify-center gap-0.5 bg-gradient-to-r from-amber-200 to-amber-300 text-red-900 text-[10px] font-extrabold px-2.5 py-1.5 rounded-full shadow-sm">
+                  ĐẶT LỊCH LIVE TẾT <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                </span>
+              </div>
+            </div>
+
+            <!-- Booking Video -->
+            <div onclick="openBookingModal('Viral Video Tết', 'video')" class="group relative rounded-2xl p-3 text-white overflow-hidden cursor-pointer active:scale-[0.98] transition shadow-md" style="background: linear-gradient(135deg, #1e3a8a 0%, #3730a3 55%, #0f172a 100%);">
+              <!-- Subtle firework accent -->
+              <svg class="absolute -right-1 top-0 w-16 h-16 opacity-35 pointer-events-none" viewBox="0 0 64 64" fill="none">
+                <g stroke="#FDE047" stroke-width="1.6" stroke-linecap="round">
+                  <line x1="42" y1="8" x2="42" y2="18"/><line x1="42" y1="28" x2="42" y2="38"/>
+                  <line x1="27" y1="23" x2="36" y2="23"/><line x1="48" y1="23" x2="57" y2="23"/>
+                  <line x1="31" y1="12" x2="37" y2="18"/><line x1="47" y1="28" x2="53" y2="34"/>
+                  <line x1="53" y1="12" x2="47" y2="18"/><line x1="37" y1="28" x2="31" y2="34"/>
+                </g>
+              </svg>
+              <div class="relative z-10 flex flex-col h-full justify-between min-h-[118px]">
+                <div>
+                  <span class="inline-flex items-center gap-1 text-[9.5px] font-bold bg-white/15 px-1.5 py-0.5 rounded-full mb-1.5">
+                    🎬 VIRAL UGC
+                  </span>
+                  <h3 class="text-[14px] font-black leading-tight tracking-tight">BOOKING<br/>VIDEO</h3>
+                  <p class="text-[9.5px] text-white/85 mt-1 leading-snug">Review SP Tết • TikTok / Shopee Video</p>
+                </div>
+                <span class="mt-2.5 inline-flex items-center justify-center gap-0.5 bg-gradient-to-r from-amber-200 to-amber-300 text-indigo-950 text-[10px] font-extrabold px-2.5 py-1.5 rounded-full shadow-sm">
+                  ĐẶT VIDEO TẾT <i data-lucide="chevron-right" class="w-3 h-3"></i>
+                </span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Featured Case Study Section -->
+        <section class="px-3.5 pt-2.5 pb-3 mx-2.5 rounded-2xl bg-[var(--surface-bg)] border border-[var(--border-soft)] shadow-sm">
+          <div class="flex flex-col gap-2 mb-3">
+            <h2 class="text-[12.5px] font-extrabold uppercase tracking-wide text-slate-900">
+              CASE STUDY TẾT NỔI BẬT
+            </h2>
+            <!-- Filter Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              <button onclick="filterCaseStudies('all')" data-cs-filter="all" class="cs-pill px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shrink-0">Tất cả</button>
+              <button onclick="filterCaseStudies('livestream')" data-cs-filter="livestream" class="cs-pill px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shrink-0">Livestream</button>
+              <button onclick="filterCaseStudies('video')" data-cs-filter="video" class="cs-pill px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shrink-0">Video</button>
+              <button onclick="filterCaseStudies('top-gmv')" data-cs-filter="top-gmv" class="cs-pill px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shrink-0">Top GMV</button>
+            </div>
+          </div>
+
+          <div id="case-study-grid" class="grid grid-cols-2 gap-2.5">
+            <!-- Rendered by JS -->
+          </div>
+          <div id="cs-empty" class="hidden py-6 text-center text-xs text-slate-500">
+            Không tìm thấy Case Study phù hợp.
+          </div>
+        </section>
+      </div>
+
+      <!-- TAB 2: DANH SÁCH KOL -->
+      <div id="tab-kols" class="tab-view hidden p-3 space-y-3">
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-3.5 border border-[var(--border-soft)] shadow-sm">
+          <h2 class="text-sm font-extrabold text-slate-900 mb-1">Danh sách KOL / KOC Miracle Media</h2>
+          <p class="text-[11.5px] text-slate-500">Chọn KOL phù hợp ngành hàng để xem báo giá và đặt lịch nhanh.</p>
+        </div>
+        <div id="full-kol-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 3: ĐẶT LỊCH BOOKING (CART) -->
+      <div id="tab-booking" class="tab-view hidden p-3 space-y-3">
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-3.5 border border-[var(--border-soft)] shadow-sm flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Giỏ đặt lịch Booking</h2>
+            <p class="text-[11.5px] text-slate-500">Quản lý các chiến dịch Livestream &amp; Video của bạn.</p>
+          </div>
+          <button onclick="openBookingModal('Chiến dịch mới', 'livestream')" class="px-3 py-1.5 rounded-full bg-[var(--accent)] text-white text-[11px] font-bold shadow cursor-pointer">
+            + Tạo mới
+          </button>
+        </div>
+        <div id="booking-cart-list" class="space-y-2.5"></div>
+      </div>
+
+      <!-- TAB 4: CASE STUDY -->
+      <div id="tab-cases" class="tab-view hidden p-3 space-y-3">
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-3.5 border border-[var(--border-soft)] shadow-sm">
+          <h2 class="text-sm font-extrabold text-slate-900 mb-1">Thư viện Case Study Tết</h2>
+          <p class="text-[11.5px] text-slate-500">Tổng hợp các chiến dịch đạt GMV &amp; ROI nổi bật cùng Brand và Sàn TMĐT.</p>
+        </div>
+        <div id="full-case-list" class="grid grid-cols-1 gap-2.5"></div>
+      </div>
+
+      <!-- TAB 5: TÔI (ACCOUNT & THEME) -->
+      <div id="tab-profile" class="tab-view hidden p-3 space-y-3">
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-4 border border-[var(--border-soft)] shadow-sm flex items-center gap-3">
+          <div class="w-12 h-12 rounded-full bg-gradient-to-br from-red-600 to-amber-500 text-white font-extrabold flex items-center justify-center text-lg shadow">
+            MM
+          </div>
+          <div>
+            <h2 class="text-sm font-extrabold text-slate-900">Brand Partner Account</h2>
+            <p class="text-[11.5px] text-slate-500">Hạng thành viên: <span class="text-amber-600 font-bold">Gold Partner</span></p>
+          </div>
+        </div>
+
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-3.5 border border-[var(--border-soft)] shadow-sm space-y-2.5">
+          <h3 class="text-xs font-extrabold uppercase text-slate-800">Đổi giao diện ứng dụng</h3>
+          <div class="grid grid-cols-3 gap-2">
+            <button onclick="setTheme('tet')" class="p-2.5 rounded-xl border border-amber-200 bg-red-50 text-red-900 text-xs font-bold flex flex-col items-center gap-1 cursor-pointer">
+              <span class="text-lg">🧧</span> Tết
+            </button>
+            <button onclick="setTheme('default')" class="p-2.5 rounded-xl border border-orange-200 bg-orange-50 text-orange-900 text-xs font-bold flex flex-col items-center gap-1 cursor-pointer">
+              <span class="text-lg">🛍️</span> Mặc định
+            </button>
+            <button onclick="setTheme('mega')" class="p-2.5 rounded-xl border border-indigo-200 bg-indigo-50 text-indigo-900 text-xs font-bold flex flex-col items-center gap-1 cursor-pointer">
+              <span class="text-lg">⚡</span> Mega Sale
+            </button>
+          </div>
+        </div>
+
+        <div class="bg-[var(--surface-bg)] rounded-2xl divide-y divide-slate-100 border border-[var(--border-soft)] shadow-sm text-[13px] font-medium text-slate-700">
+          <button onclick="showToast('Đang mở hợp đồng & hóa đơn VAT', '📄')" class="w-full flex items-center justify-between p-3.5 cursor-pointer hover:bg-slate-50">
+            <span class="flex items-center gap-2.5"><i data-lucide="file-text" class="w-4 h-4 text-[var(--accent)]"></i> Hợp đồng &amp; Hóa đơn</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+          <button onclick="showToast('Hotline MCN Miracle Media: 1900 8888', '📞')" class="w-full flex items-center justify-between p-3.5 cursor-pointer hover:bg-slate-50">
+            <span class="flex items-center gap-2.5"><i data-lucide="headphones" class="w-4 h-4 text-[var(--accent)]"></i> Liên hệ Account Manager</span>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400"></i>
+          </button>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- Fixed Bottom Navigation Bar -->
+    <nav class="bottom-nav absolute bottom-0 inset-x-0 z-30 border-t border-black/10 px-1 pt-2 pb-3 flex items-center justify-around shadow-[0_-6px_20px_rgba(0,0,0,0.12)]">
+      <button onclick="switchTab('home')" data-tab="home" class="nav-btn flex flex-col items-center gap-0.5 flex-1 text-[10px] font-bold cursor-pointer">
+        <i data-lucide="home" class="w-5 h-5"></i>
+        <span>Trang chủ</span>
+      </button>
+      <button onclick="switchTab('kols')" data-tab="kols" class="nav-btn flex flex-col items-center gap-0.5 flex-1 text-[10px] font-semibold cursor-pointer">
+        <i data-lucide="users" class="w-5 h-5"></i>
+        <span>Danh sách KOL</span>
+      </button>
+      <button onclick="switchTab('booking')" data-tab="booking" class="nav-btn flex flex-col items-center gap-0.5 flex-1 text-[10px] font-semibold cursor-pointer">
+        <i data-lucide="calendar-plus" class="w-5 h-5"></i>
+        <span>Đặt lịch Booking</span>
+      </button>
+      <button onclick="switchTab('cases')" data-tab="cases" class="nav-btn flex flex-col items-center gap-0.5 flex-1 text-[10px] font-semibold cursor-pointer">
+        <i data-lucide="play-square" class="w-5 h-5"></i>
+        <span>Case Study</span>
+      </button>
+      <button onclick="switchTab('profile')" data-tab="profile" class="nav-btn flex flex-col items-center gap-0.5 flex-1 text-[10px] font-semibold cursor-pointer">
+        <i data-lucide="user" class="w-5 h-5"></i>
+        <span>Tôi</span>
+      </button>
+    </nav>
+
+    <!-- MODAL: KOL PROFILE & QUICK BOOKING -->
+    <div id="kol-modal" class="hidden absolute inset-0 z-40 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" onclick="closeModal('kol-modal')">
+      <div class="modal-sheet w-full bg-white rounded-t-3xl p-4 pb-6 max-h-[85%] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+        <div id="kol-modal-body"></div>
+      </div>
+    </div>
+
+    <!-- MODAL: BOOKING FORM -->
+    <div id="booking-modal" class="hidden absolute inset-0 z-40 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" onclick="closeModal('booking-modal')">
+      <div class="modal-sheet w-full bg-white rounded-t-3xl p-4 pb-6 max-h-[90%] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+        <div class="flex items-center justify-between mb-3">
+          <h3 id="booking-modal-title" class="text-[15px] font-extrabold text-slate-900">Đặt lịch Booking</h3>
+          <button onclick="closeModal('booking-modal')" class="p-1 rounded-full bg-slate-100 text-slate-600 cursor-pointer">
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+        <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-3 text-sm">
+          <input type="hidden" id="booking-type" value="livestream" />
+          <div>
+            <label class="block text-[11.5px] font-bold text-slate-700 mb-1">Chọn KOL / KOC</label>
+            <select id="booking-kol" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13px] outline-none focus:border-red-500"></select>
+          </div>
+          <div>
+            <label class="block text-[11.5px] font-bold text-slate-700 mb-1">Tên Brand / Sàn TMĐT</label>
+            <input id="booking-brand" type="text" required placeholder="VD: LOCK&LOCK, Huawei, Unilever..." class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[13px] outline-none focus:border-red-500" />
+          </div>
+          <div class="grid grid-cols-2 gap-2.5">
+            <div>
+              <label class="block text-[11.5px] font-bold text-slate-700 mb-1">Ngày dự kiến</label>
+              <input id="booking-date" type="date" required class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[12.5px] outline-none focus:border-red-500" />
+            </div>
+            <div>
+              <label class="block text-[11.5px] font-bold text-slate-700 mb-1">Ngân sách dự kiến</label>
+              <select id="booking-budget" class="w-full px-3 py-2.5 rounded-xl border border-slate-200 bg-slate-50 text-[12.5px] outline-none focus:border-red-500">
+                <option value="20 - 50 triệu">20 - 50 triệu</option>
+                <option value="50 - 100 triệu" selected>50 - 100 triệu</option>
+                <option value="100 - 300 triệu">100 - 300 triệu</option>
+                <option value="Trên 300 triệu (Mega)">Trên 300 triệu</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-xl bg-[var(--accent)] text-white font-extrabold text-[13.5px] shadow-md active:scale-[0.99] transition cursor-pointer mt-1">
+            Xác nhận &amp; Thêm vào giỏ Booking
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- MODAL: CASE STUDY DETAIL -->
+    <div id="case-modal" class="hidden absolute inset-0 z-40 bg-black/55 backdrop-blur-[2px] flex items-end justify-center" onclick="closeModal('case-modal')">
+      <div class="modal-sheet w-full bg-white rounded-t-3xl p-4 pb-6 max-h-[85%] overflow-y-auto" onclick="event.stopPropagation()">
+        <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto mb-3"></div>
+        <div id="case-modal-body"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    // ---------- DATA ----------
+    const CATEGORIES = [
+      { id: 'fmcg', label: 'FMCG', sub: '', emoji: '🛒', ring: 'from-amber-200 to-yellow-100', border: 'border-amber-400' },
+      { id: 'fashion', label: 'Fashion', sub: '', emoji: '👘', ring: 'from-rose-200 to-amber-100', border: 'border-rose-400' },
+      { id: 'lifestyle', label: 'Lifestyle', sub: '', emoji: '🍵', ring: 'from-emerald-100 to-amber-100', border: 'border-emerald-400' },
+      { id: 'elha', label: 'ELHA', sub: 'Điện máy & Gia dụng', emoji: '📺', ring: 'from-sky-100 to-indigo-100', border: 'border-sky-400' },
+      { id: 'other', label: 'Khác', sub: '', emoji: '⊞', ring: 'from-amber-100 to-orange-50', border: 'border-amber-300' },
+    ];
+
+    const KOLS = [
+      {
+        id: 'cindy',
+        name: 'Cindy',
+        category: 'fashion',
+        categoryLabel: 'Fashion',
+        followers: '2.5M',
+        tag: '🌸 Live Tết',
+        live: true,
+        initials: 'CD',
+        avatarGrad: 'from-rose-400 via-pink-500 to-amber-400',
+        rate: '45 - 80 triệu / phiên',
+        avgViews: '220K views/live',
+        bio: 'Chuyên gia thời trang & làm đẹp với tỷ lệ chốt đơn cao trên Shopee Live và TikTok Shop.'
+      },
+      {
+        id: 'datg',
+        name: 'Đạt G',
+        category: 'other',
+        categoryLabel: 'Music',
+        followers: '1.8M',
+        tag: '🧧 Show Tết',
+        live: true,
+        initials: 'ĐG',
+        avatarGrad: 'from-red-700 via-red-500 to-amber-500',
+        rate: '90 - 150 triệu / phiên',
+        avgViews: '310K views/live',
+        bio: 'Ca sĩ / Nhạc sĩ hút lượng tương tác lớn, phù hợp các phiên Mega Live Brand & Gala Tết.'
+      },
+      {
+        id: 'huyen',
+        name: 'Cao Thanh Huyền',
+        category: 'lifestyle',
+        categoryLabel: 'Lifestyle',
+        followers: '1.2M',
+        tag: '⭐ Reviewer',
+        live: false,
+        initials: 'TH',
+        avatarGrad: 'from-amber-400 via-orange-400 to-rose-400',
+        rate: '25 - 45 triệu / video',
+        avgViews: '480K views/video',
+        bio: 'KOC phong cách sống & làm đẹp, nội dung chân thật, giữ chân người xem rất tốt.'
+      },
+      {
+        id: 'james',
+        name: 'Huỳnh James',
+        category: 'fmcg',
+        categoryLabel: 'Entertain',
+        followers: '1.5M',
+        tag: '⚡ Giải Trí',
+        live: false,
+        initials: 'HJ',
+        avatarGrad: 'from-yellow-400 via-amber-500 to-orange-500',
+        rate: '40 - 70 triệu / video',
+        avgViews: '850K views/video',
+        bio: 'Năng lượng hài hước, dễ tạo xu hướng viral cho ngành hàng FMCG & đồ uống dịp Tết.'
+      },
+      {
+        id: 'chudan',
+        name: 'Chú Đàn',
+        category: 'elha',
+        categoryLabel: 'Review',
+        followers: '950K',
+        tag: '👍 Uy Tín',
+        live: false,
+        initials: 'CĐ',
+        avatarGrad: 'from-slate-500 via-blue-600 to-indigo-600',
+        rate: '30 - 55 triệu / video',
+        avgViews: '390K views/video',
+        bio: 'Reviewer uy tín ngành Điện máy & Gia dụng (ELHA), phân tích chi tiết, thuyết phục tệp khách hàng gia đình.'
+      }
+    ];
+
+    const CASE_STUDIES = [
+      {
+        id: 'cs1',
+        type: 'livestream',
+        topGmv: true,
+        category: 'elha',
+        badge: '● LIVE CASE STUDY',
+        badgeColor: 'bg-red-600',
+        title: 'Mega Live Tết x LOCK&LOCK',
+        metricsShort: 'GMV: 4.8 TỶ • 350K Views • 22K Đơn',
+        bgGrad: 'from-red-700 via-red-600 to-amber-500',
+        icon: 'live',
+        detail: 'Phiên Mega Live Tết kéo dài 6 giờ trên sàn TMĐT kết hợp cùng Cindy & dàn KOC Miracle Media, bùng nổ doanh số nhóm hàng gia dụng.',
+        stats: [
+          { label: 'Tổng GMV', value: '4.8 TỶ' },
+          { label: 'Lượt xem', value: '350K' },
+          { label: 'Đơn hàng', value: '22K' },
+          { label: 'ROI', value: '6.1x' }
+        ]
+      },
+      {
+        id: 'cs2',
+        type: 'video',
+        topGmv: false,
+        category: 'elha',
+        badge: '▶ VIDEO CASE STUDY',
+        badgeColor: 'bg-blue-600',
+        title: 'Viral Video Tết Huawei MatePad',
+        metricsShort: '5.2M Views • 18K Click • ROI 5.2x',
+        bgGrad: 'from-indigo-800 via-blue-700 to-red-700',
+        icon: 'video',
+        detail: 'Chuỗi video ngắn review & unboxing dịp cận Tết tạo hiệu ứng lan tỏa mạnh trên TikTok và Facebook Reels.',
+        stats: [
+          { label: 'Lượt xem', value: '5.2M' },
+          { label: 'Lượt click', value: '18K' },
+          { label: 'ROI', value: '5.2x' },
+          { label: 'CTR', value: '3.8%' }
+        ]
+      },
+      {
+        id: 'cs3',
+        type: 'livestream',
+        topGmv: true,
+        category: 'other',
+        badge: '● LIVE CASE STUDY',
+        badgeColor: 'bg-red-600',
+        title: 'Đại Tiệc Live Tết x Tech Brand',
+        metricsShort: 'GMV: 3.5 TỶ • 210K Live Views',
+        bgGrad: 'from-slate-900 via-indigo-900 to-red-800',
+        icon: 'live',
+        detail: 'Kết hợp minishow âm nhạc của Đạt G và flash sale độc quyền trên Livestream giúp tăng gấp 3 lần lượng người xem cùng lúc.',
+        stats: [
+          { label: 'Tổng GMV', value: '3.5 TỶ' },
+          { label: 'Live Views', value: '210K' },
+          { label: 'PCU đỉnh', value: '14.5K' },
+          { label: 'ROI', value: '4.9x' }
+        ]
+      },
+      {
+        id: 'cs4',
+        type: 'video',
+        topGmv: false,
+        category: 'fmcg',
+        badge: '▶ VIDEO CASE STUDY',
+        badgeColor: 'bg-blue-600',
+        title: 'Unboxing Review Tết FMCG Brand Y',
+        metricsShort: '2.5M Views • 14K Đơn Hàng',
+        bgGrad: 'from-rose-700 via-red-500 to-amber-400',
+        icon: 'video',
+        detail: 'Chiến dịch KOC seeding 30+ video mở hộp giỏ quà Tết FMCG, thúc đẩy tỷ lệ chuyển đổi trực tiếp từ giỏ hàng video.',
+        stats: [
+          { label: 'Lượt xem', value: '2.5M' },
+          { label: 'Đơn hàng', value: '14K' },
+          { label: 'KOC tham gia', value: '32' },
+          { label: 'ROI', value: '4.7x' }
+        ]
+      }
+    ];
+
+    // ---------- STATE ----------
+    let currentTheme = 'tet';
+    let selectedCategory = 'all';
+    let searchQuery = '';
+    let caseFilter = 'all';
+    let bookingCart = [
+      {
+        id: 'init-1',
+        kolName: 'Cindy',
+        brand: 'LOCK&LOCK Vietnam',
+        type: 'livestream',
+        date: '2025-01-18',
+        budget: '50 - 100 triệu'
+      }
+    ];
+
+    // ---------- THEME ----------
+    function setTheme(theme) {
+      currentTheme = theme;
+      document.getElementById('app').setAttribute('data-theme', theme);
+      const icons = { tet: '🧧', default: '🛍️', mega: '⚡' };
+      const mobileIcon = document.getElementById('mobile-theme-icon');
+      if (mobileIcon) mobileIcon.textContent = icons[theme];
+
+      document.querySelectorAll('.theme-btn').forEach(btn => {
+        const isActive = btn.dataset.themeBtn === theme;
+        btn.className = 'theme-btn px-3 py-1 rounded-full font-semibold transition cursor-pointer ' +
+          (isActive ? 'bg-white text-slate-900 shadow' : 'hover:bg-white/15 text-white/80');
+      });
+      renderCaseFilterPills();
+      updateBottomNavStyles(activeTab);
+    }
+
+    function cycleTheme() {
+      const order = ['tet', 'default', 'mega'];
+      const next = order[(order.indexOf(currentTheme) + 1) % order.length];
+      setTheme(next);
+      const labels = { tet: 'Tết', default: 'Mặc định', mega: 'Mega Sale' };
+      showToast(`Đã chuyển giao diện: ${labels[next]}`, '🎨');
+    }
+
+    // ---------- RENDERING ----------
+    function renderCategories() {
+      const row = document.getElementById('category-row');
+      row.innerHTML = CATEGORIES.map(cat => {
+        const active = selectedCategory === cat.id;
+        return `
+          <button onclick="selectCategory('${cat.id}')" class="flex flex-col items-center gap-1 cursor-pointer group active:scale-95 transition">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${cat.ring} border-2 ${active ? 'border-[var(--accent)] ring-2 ring-[var(--accent)]/25' : cat.border} flex items-center justify-center text-xl shadow-sm">
+              ${cat.emoji === '⊞' ? '<i data-lucide="layout-grid" class="w-5 h-5 text-amber-800"></i>' : `<span>${cat.emoji}</span>`}
+            </div>
+            <span class="text-[10.5px] font-bold leading-tight ${active ? 'text-[var(--accent)]' : 'text-slate-800'}">${cat.label}</span>
+            ${cat.sub ? `<span class="text-[8.5px] leading-tight text-slate-500 -mt-0.5">${cat.sub}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+      document.getElementById('reset-cat-btn').classList.toggle('hidden', selectedCategory === 'all');
+      lucide.createIcons();
+    }
+
+    function getFilteredKols() {
+      return KOLS.filter(k => {
+        const matchCat = selectedCategory === 'all' || k.category === selectedCategory;
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q ||
+          k.name.toLowerCase().includes(q) ||
+          k.categoryLabel.toLowerCase().includes(q) ||
+          k.tag.toLowerCase().includes(q) ||
+          k.bio.toLowerCase().includes(q);
+        return matchCat && matchQ;
+      });
+    }
+
+    function renderKolCarousel() {
+      const list = getFilteredKols();
+      const el = document.getElementById('kol-carousel');
+      const empty = document.getElementById('kol-empty');
+
+      if (list.length === 0) {
+        el.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      el.innerHTML = list.map(k => `
+        <button onclick="openKolModal('${k.id}')" class="shrink-0 w-[104px] bg-[var(--surface-soft)] rounded-2xl p-2 border border-[var(--border-soft)] flex flex-col items-center text-center shadow-sm active:scale-95 transition cursor-pointer">
+          <div class="relative mb-1.5">
+            <div class="w-14 h-14 rounded-full p-[2.5px] bg-gradient-to-tr from-red-600 via-amber-400 to-rose-400 shadow">
+              <div class="w-full h-full rounded-full bg-gradient-to-br ${k.avatarGrad} flex items-center justify-center text-white font-extrabold text-sm tracking-tight border-2 border-white">
+                ${k.initials}
+              </div>
+            </div>
+            ${k.live ? `<span class="live-badge absolute -bottom-1 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[8px] font-black px-1.5 py-[1px] rounded-full border border-white shadow">LIVE</span>` : ''}
+          </div>
+          <p class="text-[11px] font-extrabold text-slate-900 truncate w-full mt-0.5">${k.name}</p>
+          <p class="text-[9.5px] text-slate-500 font-medium truncate w-full">${k.categoryLabel} • ${k.followers}</p>
+          <span class="mt-1.5 inline-block text-[9px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-red-900 border border-amber-200/80 whitespace-nowrap">${k.tag}</span>
+        </button>
+      `).join('');
+    }
+
+    function renderFullKolList() {
+      const el = document.getElementById('full-kol-list');
+      el.innerHTML = KOLS.map(k => `
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-3 border border-[var(--border-soft)] shadow-sm flex items-center gap-3">
+          <div class="relative shrink-0">
+            <div class="w-12 h-12 rounded-full bg-gradient-to-br ${k.avatarGrad} flex items-center justify-center text-white font-extrabold text-sm shadow">
+              ${k.initials}
+            </div>
+            ${k.live ? `<span class="absolute -bottom-0.5 left-1/2 -translate-x-1/2 bg-red-600 text-white text-[8px] font-bold px-1.5 rounded-full border border-white">LIVE</span>` : ''}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-1.5">
+              <p class="text-[13px] font-extrabold text-slate-900 truncate">${k.name}</p>
+              <span class="text-[9px] font-bold px-1.5 py-0.5 rounded-full bg-amber-100 text-red-900">${k.tag}</span>
+            </div>
+            <p class="text-[11px] text-slate-500">${k.categoryLabel} • ${k.followers} followers • ${k.avgViews}</p>
+            <p class="text-[10.5px] font-semibold text-[var(--accent)] mt-0.5">${k.rate}</p>
+          </div>
+          <button onclick="openKolModal('${k.id}')" class="shrink-0 px-3 py-1.5 rounded-full bg-[var(--accent)] text-white text-[11px] font-bold cursor-pointer">
+            Book
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function renderCaseFilterPills() {
+      document.querySelectorAll('.cs-pill').forEach(btn => {
+        const isActive = btn.dataset.csFilter === caseFilter;
+        if (isActive) {
+          btn.style.background = 'var(--pill-active-bg)';
+          btn.style.color = 'var(--pill-active-text)';
+          btn.className = 'cs-pill px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shrink-0 shadow-sm';
+        } else {
+          btn.style.background = '#ffffff';
+          btn.style.color = '#334155';
+          btn.className = 'cs-pill px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer shrink-0 border border-slate-200';
+        }
+      });
+    }
+
+    function getFilteredCaseStudies() {
+      return CASE_STUDIES.filter(cs => {
+        const matchPill =
+          caseFilter === 'all' ||
+          (caseFilter === 'livestream' && cs.type === 'livestream') ||
+          (caseFilter === 'video' && cs.type === 'video') ||
+          (caseFilter === 'top-gmv' && cs.topGmv);
+        const q = searchQuery.trim().toLowerCase();
+        const matchQ = !q ||
+          cs.title.toLowerCase().includes(q) ||
+          cs.metricsShort.toLowerCase().includes(q) ||
+          cs.type.toLowerCase().includes(q);
+        return matchPill && matchQ;
+      });
+    }
+
+    function renderCaseStudies() {
+      const list = getFilteredCaseStudies();
+      const grid = document.getElementById('case-study-grid');
+      const empty = document.getElementById('cs-empty');
+
+      if (list.length === 0) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map(cs => `
+        <button onclick="openCaseModal('${cs.id}')" class="relative text-left rounded-2xl overflow-hidden bg-gradient-to-br ${cs.bgGrad} p-2.5 min-h-[126px] flex flex-col justify-between text-white shadow-md active:scale-[0.98] transition cursor-pointer">
+          <div class="flex items-start justify-between gap-1">
+            <span class="${cs.badgeColor} text-[8px] font-extrabold px-1.5 py-0.5 rounded-full tracking-wide shadow">
+              ${cs.badge}
+            </span>
+          </div>
+          <div class="mt-6">
+            <h3 class="text-[11.5px] font-extrabold leading-snug line-clamp-2 drop-shadow-sm">${cs.title}</h3>
+            <p class="text-[9px] text-amber-100 font-semibold mt-1 leading-tight">${cs.metricsShort}</p>
+          </div>
+        </button>
+      `).join('');
+
+      // Full Case List tab
+      document.getElementById('full-case-list').innerHTML = CASE_STUDIES.map(cs => `
+        <div onclick="openCaseModal('${cs.id}')" class="bg-[var(--surface-bg)] rounded-2xl overflow-hidden border border-[var(--border-soft)] shadow-sm flex cursor-pointer active:scale-[0.99] transition">
+          <div class="w-28 bg-gradient-to-br ${cs.bgGrad} p-2.5 flex flex-col justify-between text-white shrink-0">
+            <span class="${cs.badgeColor} text-[8px] font-extrabold px-1.5 py-0.5 rounded-full w-fit">${cs.type === 'livestream' ? 'LIVE' : 'VIDEO'}</span>
+            <span class="text-[10px] font-bold text-amber-200">${cs.stats[0].label}: ${cs.stats[0].value}</span>
+          </div>
+          <div class="p-3 flex-1 min-w-0">
+            <h3 class="text-[13px] font-extrabold text-slate-900">${cs.title}</h3>
+            <p class="text-[11px] text-slate-500 mt-1 line-clamp-2">${cs.detail}</p>
+            <p class="text-[10.5px] font-bold text-[var(--accent)] mt-1.5">${cs.metricsShort}</p>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function renderBookingCart() {
+      document.getElementById('cart-badge').textContent = bookingCart.length;
+      const list = document.getElementById('booking-cart-list');
+      if (bookingCart.length === 0) {
+        list.innerHTML = `<div class="bg-white rounded-2xl p-8 text-center text-xs text-slate-500">Chưa có lịch booking nào. Hãy chọn KOL và đặt lịch ngay!</div>`;
+        return;
+      }
+      list.innerHTML = bookingCart.map((item, idx) => `
+        <div class="bg-[var(--surface-bg)] rounded-2xl p-3.5 border border-[var(--border-soft)] shadow-sm flex items-start justify-between gap-2">
+          <div>
+            <span class="inline-block text-[9.5px] font-extrabold uppercase px-2 py-0.5 rounded-full ${item.type === 'livestream' ? 'bg-red-100 text-red-700' : 'bg-indigo-100 text-indigo-700'} mb-1">
+              ${item.type === 'livestream' ? '● Livestream' : '▶ Video Review'}
+            </span>
+            <h4 class="text-[13.5px] font-extrabold text-slate-900">${item.kolName} × ${item.brand}</h4>
+            <p class="text-[11px] text-slate-500 mt-0.5">Ngày: <strong class="text-slate-700">${item.date}</strong> • Ngân sách: <strong class="text-slate-700">${item.budget}</strong></p>
+          </div>
+          <button onclick="removeCartItem(${idx})" class="text-slate-400 hover:text-red-600 p-1 cursor-pointer" aria-label="Xóa">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ---------- INTERACTIONS ----------
+    function selectCategory(id) {
+      selectedCategory = (selectedCategory === id && id !== 'all') ? 'all' : id;
+      renderCategories();
+      renderKolCarousel();
+    }
+
+    function handleSearch(val) {
+      searchQuery = val;
+      document.getElementById('clear-search').classList.toggle('hidden', !val);
+      renderKolCarousel();
+      renderCaseStudies();
+    }
+
+    function clearSearch() {
+      const input = document.getElementById('search-input');
+      input.value = '';
+      handleSearch('');
+    }
+
+    function filterCaseStudies(type) {
+      caseFilter = type;
+      renderCaseFilterPills();
+      renderCaseStudies();
+    }
+
+    let activeTab = 'home';
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.tab-view').forEach(v => v.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+      document.getElementById('main-content').scrollTop = 0;
+      updateBottomNavStyles(tab);
+      if (tab === 'booking') renderBookingCart();
+      if (tab === 'kols') renderFullKolList();
+      lucide.createIcons();
+    }
+
+    function updateBottomNavStyles(tab) {
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.style.color = isActive ? 'var(--nav-active)' : 'var(--nav-text)';
+        btn.style.opacity = isActive ? '1' : '0.78';
+      });
+    }
+
+    // ---------- MODALS ----------
+    function openKolModal(kolId) {
+      const k = KOLS.find(x => x.id === kolId);
+      if (!k) return;
+      document.getElementById('kol-modal-body').innerHTML = `
+        <div class="flex items-center gap-3.5 mb-3">
+          <div class="w-16 h-16 rounded-full bg-gradient-to-br ${k.avatarGrad} flex items-center justify-center text-white font-black text-lg shadow-md border-2 border-amber-300">
+            ${k.initials}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center gap-2">
+              <h3 class="text-base font-extrabold text-slate-900">${k.name}</h3>
+              ${k.live ? '<span class="bg-red-600 text-white text-[9px] font-bold px-1.5 py-0.5 rounded-full">LIVE</span>' : ''}
+            </div>
+            <p class="text-xs text-slate-500">${k.categoryLabel} • ${k.followers} Followers</p>
+            <p class="text-xs font-bold text-[var(--accent)] mt-0.5">${k.rate}</p>
+          </div>
+        </div>
+        <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3 bg-slate-50 p-3 rounded-xl border border-slate-100">${k.bio}</p>
+        <div class="grid grid-cols-2 gap-2 mb-4 text-center">
+          <div class="bg-amber-50 border border-amber-200/70 rounded-xl p-2">
+            <p class="text-[10px] text-amber-800 font-semibold">Hiệu suất trung bình</p>
+            <p class="text-xs font-extrabold text-slate-900 mt-0.5">${k.avgViews}</p>
+          </div>
+          <div class="bg-red-50 border border-red-200/70 rounded-xl p-2">
+            <p class="text-[10px] text-red-800 font-semibold">Nhãn nổi bật</p>
+            <p class="text-xs font-extrabold text-slate-900 mt-0.5">${k.tag}</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <button onclick="closeModal('kol-modal'); openBookingModal('Booking Livestream - ${k.name}', 'livestream', '${k.name}')" class="py-2.5 rounded-xl bg-gradient-to-r from-red-600 to-orange-500 text-white text-xs font-extrabold shadow cursor-pointer">
+            Đặt Livestream
+          </button>
+          <button onclick="closeModal('kol-modal'); openBookingModal('Booking Video - ${k.name}', 'video', '${k.name}')" class="py-2.5 rounded-xl bg-gradient-to-r from-indigo-700 to-blue-600 text-white text-xs font-extrabold shadow cursor-pointer">
+            Đặt Video Review
+          </button>
+        </div>
+      `;
+      document.getElementById('kol-modal').classList.remove('hidden');
+    }
+
+    function openBookingModal(title, type, preselectKol = '') {
+      document.getElementById('booking-modal-title').textContent = title;
+      document.getElementById('booking-type').value = type;
+      const select = document.getElementById('booking-kol');
+      select.innerHTML = KOLS.map(k => `<option value="${k.name}" ${preselectKol === k.name ? 'selected' : ''}>${k.name} (${k.categoryLabel} • ${k.followers})</option>`).join('');
+      const dateInput = document.getElementById('booking-date');
+      if (!dateInput.value) dateInput.value = '2025-01-20';
+      document.getElementById('booking-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function submitBooking(e) {
+      e.preventDefault();
+      const kolName = document.getElementById('booking-kol').value;
+      const brand = document.getElementById('booking-brand').value.trim();
+      const type = document.getElementById('booking-type').value;
+      const date = document.getElementById('booking-date').value;
+      const budget = document.getElementById('booking-budget').value;
+
+      bookingCart.unshift({
+        id: 'bk-' + Date.now(),
+        kolName,
+        brand,
+        type,
+        date,
+        budget
+      });
+      renderBookingCart();
+      closeModal('booking-modal');
+      document.getElementById('booking-form').reset();
+      showToast(`Đã thêm lịch booking ${kolName} cho ${brand}!`, '✔');
+    }
+
+    function removeCartItem(index) {
+      bookingCart.splice(index, 1);
+      renderBookingCart();
+      showToast('Đã xóa lịch booking khỏi giỏ.', '🗑');
+    }
+
+    function openCaseModal(id) {
+      const cs = CASE_STUDIES.find(x => x.id === id);
+      if (!cs) return;
+      document.getElementById('case-modal-body').innerHTML = `
+        <div class="rounded-2xl bg-gradient-to-br ${cs.bgGrad} p-4 text-white mb-3 shadow-inner">
+          <span class="${cs.badgeColor} text-[9px] font-extrabold px-2 py-0.5 rounded-full">${cs.badge}</span>
+          <h3 class="text-base font-extrabold mt-2 leading-snug">${cs.title}</h3>
+          <p class="text-xs text-amber-100 mt-1">${cs.metricsShort}</p>
+        </div>
+        <p class="text-[12.5px] text-slate-600 leading-relaxed mb-3">${cs.detail}</p>
+        <div class="grid grid-cols-2 gap-2 mb-4">
+          ${cs.stats.map(s => `
+            <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-2.5 text-center">
+              <p class="text-[10.5px] text-slate-500 font-medium">${s.label}</p>
+              <p class="text-sm font-black text-slate-900 mt-0.5">${s.value}</p>
+            </div>
+          `).join('')}
+        </div>
+        <button onclick="closeModal('case-modal'); openBookingModal('Đặt gói tương tự: ${cs.title}', '${cs.type}')" class="w-full py-3 rounded-xl bg-[var(--accent)] text-white text-xs font-extrabold shadow cursor-pointer">
+          Đặt chiến dịch tương tự ngay →
+        </button>
+      `;
+      document.getElementById('case-modal').classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    // ---------- TOAST ----------
+    let toastTimer = null;
+    function showToast(msg, icon = '✔') {
+      const el = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      document.getElementById('toast-icon').textContent = icon;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    // ---------- INIT ----------
+    window.onload = function () {
+      renderCategories();
+      renderKolCarousel();
+      renderCaseFilterPills();
+      renderCaseStudies();
+      renderFullKolList();
+      renderBookingCart();
+      updateBottomNavStyles('home');
+      lucide.createIcons();
+    };
+  </script>
+</body>
+</html>
